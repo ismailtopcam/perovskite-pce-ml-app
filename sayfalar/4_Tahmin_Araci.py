@@ -207,7 +207,7 @@ with right:
         with st.expander("Bu tahminde kullanılan varsayımların tam dökümü"):
             med = fmeta["medians"]
             satirlar = [
-                "A/B/X oranları: girdiğiniz değerler (toplamlar doğrulandı)",
+                "A/B/X oranları: girdiğiniz değerler (her site 1,00'a normalize edildi)",
                 f"Mimari / ETL / HTL / çözücü: <span class='m-mono'>{ui.esc(arch[1])}</span> / "
                 f"<span class='m-mono'>{ui.esc(etl[1])}</span> / <span class='m-mono'>{ui.esc(htl[1])}</span> / "
                 f"<span class='m-mono'>{ui.esc(solv[1])}</span>",

@@ -32,11 +32,14 @@ def encode(a: dict, b: dict, x: dict, arch_col: str, etl_col: str, htl_col: str,
     med = meta["medians"]
     row = {f: 0.0 for f in feats}
 
+    # Hat (features/composition.py) her sitenin katsayilarini o sitenin toplamina boler;
+    # burada da ayni: form toplami 1,00 +/- 0,011 kabul etse de modele giden oranlar tam 1'e normalizedir.
     for site, vals in (("A", a), ("B", b), ("X", x)):
+        toplam = sum(float(v) for v in vals.values() if v > 0)
         for ion, frac in vals.items():
             col = f"{site}_{ion}"
             if col in row and frac > 0:
-                row[col] = float(frac)
+                row[col] = float(frac) / toplam
 
     row["band_gap"] = med["band_gap"] if bg_unknown else float(band_gap)
     row["band_gap_missing"] = 1.0 if bg_unknown else 0.0
