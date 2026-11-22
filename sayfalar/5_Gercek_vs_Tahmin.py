@@ -100,7 +100,7 @@ with tab3:
     ], columns=["Segment", "MAE", "n"])
     tum = float(seg.loc[0, "MAE"])
     with l, ui.card():
-        ui.kicker("Segmentlere göre MAE", "tezdeki 'giderilemeyen gürültü' savının kayıt-düzeyi görünümü", tone="ink")
+        ui.kicker("Segmentlere göre MAE", "tezdeki 'reçete-içi saçılım' savının kayıt-düzeyi görünümü", tone="ink")
         ss = seg.sort_values("MAE")
         ui.bar_rows([dict(name=r.Segment, value=r.MAE, value_str=tr(r.MAE, 2), value_sub=f"(n = {tr(int(r.n), 0)})",
                           tone="acc" if (r.Segment != "Tümü" and r.MAE > tum) else ("ink" if r.Segment == "Tümü" else "blue"),
