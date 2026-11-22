@@ -74,9 +74,10 @@ with left:
         ui.kicker("Sık sorulanlar", tone="ink")
         ui.text(
             "<p><strong>R² = 0,410 düşük değil mi?</strong> Tek başına bakıldığında mütevazı görünür; ama bu değer "
-            "eğitimden kanonik DOI anahtarı düzeyinde ayrık tutulan yayınlara genellemeyi ölçer ve tez, literatür "
-            "verisindeki reçete-içi gürültünün ulaşılabilir tavanı ~0,52'ye sınırladığını gösterir (Bölüm 5.1). "
-            "0,410 \"kötü bir model\" değil; dürüst ölçülmüş, tavana yakın bir modeldir. Daha yüksek görünen "
+            "eğitimden kanonik DOI anahtarı düzeyinde ayrık tutulan yayınlara genellemeyi ölçer ve tez, aynı "
+            "reçetenin farklı yayınlardaki saçılımından yaklaşık bir tavan kestirir: kullanılan özellik kümesi için "
+            "R² ≈ 0,52 (hesap varsayımına göre 0,52–0,81; Bölüm 5.1). Bu tavan kesin bir sınır değildir. "
+            "0,410 \"kötü bir model\" değil; grup-güvenli protokolle ölçülmüş bir değerdir. Daha yüksek görünen "
             "skorların nasıl üretildiğini 02'de kendiniz deneyebilirsiniz.</p>"
             "<p><strong>Tahmin Aracı'ndaki sonuca ne kadar güvenebilirim?</strong> Üç göstergeyi birlikte okuyun: "
             "aralık genişliği, eğitim-uzayına uzaklık uyarısı ve SHAP açıklaması. Sonuç bir "

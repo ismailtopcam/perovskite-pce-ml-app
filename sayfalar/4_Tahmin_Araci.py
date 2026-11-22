@@ -127,9 +127,11 @@ with right:
             ], border=False)
 
             if not inside:
+                ad = conf["applicability_domain"]
                 ui.box(f"Bu tarif, eğitim verisinin yoğun bölgesinin <strong>dışında</strong> (kNN uzaklığı "
-                       f"{tr(dist, 2)} &gt; eşik {tr(thr, 2)}). Model bu bölgeyi çok az örnekten öğrenmiştir; tahmini "
-                       "yalnızca kaba bir yönlendirme olarak okuyun.", chip="Alan dışı", accent=True)
+                       f"{tr(dist, 2)} &gt; eşik {tr(thr, 2)}). Tezde bu uzaklık holdout hatasını ayırt etmemiştir "
+                       f"(MAE eşik içinde {tr(ad['mae_inside'], 2)}, dışında {tr(ad['mae_outside'], 2)}; Bölüm 4.10). "
+                       "Bu kutu bir güven göstergesi değil, bilgi notudur.", chip="Alan dışı", accent=True)
             if pred > fmeta["train_pce_max"] * 0.6:
                 ui.text(f"Not: eğitimdeki en yüksek PCE {tr(fmeta['train_pce_max'], 1)}. Ağaç modeller gözlenmemiş "
                         "bölgede güvenilir ekstrapolasyon yapamaz; tahminler pratikte bu tavanın belirgin altında kalır "

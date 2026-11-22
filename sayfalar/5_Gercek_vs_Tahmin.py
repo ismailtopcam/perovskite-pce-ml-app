@@ -121,7 +121,6 @@ with tab3:
             f"toplandığından mutlak hata küçülür; {ust_txt}. "
             "Düşük alt-grup MAE'si güvenilirlik anlamına gelmez: kayıt sayısı azdır (Bölüm 4.10).</p>"
             f"<p>Uygulanabilirlik alanı içi / dışı MAE: <strong>{tr(ad['mae_inside'], 2)} / {tr(ad['mae_outside'], 2)}</strong> "
-            "— özellik-uzayı mesafesi hata düzeyini ayırt etmiyor; \"uzaklık ≠ güven\". Kanonik FA-Pb-I bölgesi, "
-            "verinin büyük kısmını taşıdığı için genel hatayı belirler.</p>")
+            "— özellik-uzayı mesafesi hata düzeyini ayırt etmiyor; \"uzaklık ≠ güven\".</p>")
 
 ui.footer()

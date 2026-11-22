@@ -149,7 +149,7 @@ with tab_gezgin:
                 f"<p><strong>Yığın:</strong> {ui.esc(r['mimari'])} / {ui.esc(r['ETL'][:30])} / {ui.esc(r['HTL'][:30])}</p>"
                 f"<p><strong>Çözücü:</strong> {ui.esc(r['cozucu'][:30])} · <strong>Gerçek PCE:</strong> {tr(r['PCE'], 2)}</p>"
                 f"<p><strong>DOI grubu:</strong> <span class='m-mono'>{ui.esc(r['DOI'][:50])}</span> → "
-                f"<strong>{ui.esc(r['bolme'])}</strong> (CV kat {int(r['cv_fold'])})</p>",
+                f"<strong>{ui.esc(r['bolme'])}</strong> (CV kat {int(r['cv_fold']) + 1})</p>",
                 chip="Kayıt durumu: modellemeye alındı", tone="blue")
         with d2, ui.card():
             islemler = []

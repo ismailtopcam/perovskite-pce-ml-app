@@ -65,8 +65,8 @@ with right, ui.card():
     ui.stats([
         ("Kayıt", tr(int(d["kayit"]), 0)),
         ("PCE aralığı", f"{tr(d['pce_min'], 1)} – {tr(d['pce_maks'], 1)}"),
-        (("CV katı", f"{int(d['cv_fold'])}", "") if egitimde else
-         ("Yayın-içi MAE", f"{tr(d['test_mae'], 2)}", "holdout: CV dışında",
+        (("CV katı", f"{int(d['cv_fold']) + 1}", "") if egitimde else
+         ("Yayın-içi MAE", f"{tr(d['test_mae'], 2)}", "holdout yayını",
           "acc" if float(d["test_mae"]) > float(k["mae_clean"]) else "")),
     ], border=False)
     if egitimde:

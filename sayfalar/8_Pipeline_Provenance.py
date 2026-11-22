@@ -96,7 +96,7 @@ with ui.card():
         ["DOI-grup CV sonucu", "R² = 0,410 ± 0,016 · MAE 3,12 · RMSE 4,02 — <strong>ölçüm-sonrası hiçbir değişken "
                                "modele dâhil değildir</strong>; şema katmanı bunu her koşuda zorlar."],
     ], kv=True)
-    ui.text("Ölçüm-sonrası değişkenler (Voc, Jsc, FF, EQE, stabilite alanları) dâhil edilselerdi R² yapay olarak "
+    ui.text("Ölçüm-sonrası değişkenler (Voc, Jsc, FF) dâhil edilselerdi R² yapay olarak "
             "0,937'ye çıkardı (tez Deney B).", mute=True)
 
 ui.footer()

@@ -57,7 +57,7 @@ with right:
                 '<span style="display:inline-flex; align-items:center; gap:7px"><span style="width:10px; height:10px; '
                 'border-radius:3px; background:var(--blue)"></span>dürüst ölçüm</span>'
                 '<span style="display:inline-flex; align-items:center; gap:7px"><span style="width:10px; height:10px; '
-                'border-radius:3px; background:var(--acc)"></span>sızıntıyla şişen skor</span>'
+                'border-radius:3px; background:var(--acc)"></span>iyimser kurulum</span>'
                 '<span style="display:inline-flex; align-items:center; gap:7px"><span style="width:10px; height:10px; '
                 'border-radius:3px; background:var(--n500)"></span>eksik bilgi</span>'
                 '<span style="margin-left:auto; color:var(--n700)">Tez Bölüm 4.3 · Deney A, B, C</span></div>')

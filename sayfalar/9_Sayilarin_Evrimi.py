@@ -169,7 +169,7 @@ ui.table([], [
 ], kv=True)
 
 # ---------------------------------------------------------------- sonradan eklenen denetimler
-ui.kicker("v0.4.0 sonrası denetimler", sub="hiçbiri tezin nitel sonucunu değiştirmedi", tone="ink")
+ui.kicker("Sonradan eklenen denetimler", sub="hiçbiri tezin nitel sonucunu değiştirmedi", tone="ink")
 ui.list_rows([
     ("Kat içi ön işleme · Bölüm 3.7",
      f"Ön işleme her katta yalnızca eğitim kısmından öğrenildiğinde R² {tr(pcv['foldlocal_mean'], 4)}; global "
