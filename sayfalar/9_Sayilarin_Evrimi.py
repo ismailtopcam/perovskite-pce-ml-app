@@ -159,12 +159,13 @@ ui.kicker("Sürüm zinciri", tone="ink")
 ui.flow([
     ("v0.3.0 – v0.3.5", "17–30 Temmuz 2026 · ham DOI anahtarı · bildiri değerleri"),
     ("v0.4.0", f"10 Ağustos 2026 · kanonik DOI anahtarı · commit {meta['pipeline_git_commit'][:7]}"),
-    ("Ana dal", "Ekim–Kasım 2026 · sonuçları değiştirmeyen ek denetimler"),
+    ("v0.4.1", "23 Kasım 2026 · sonuçları değiştirmeyen ek denetimler · ana hat yeniden koşulmadı"),
 ])
 ui.table([], [
     ["v0.3.4 · 28 Temmuz 2026", doi_link("10.5281/zenodo.21639239")],
     ["v0.3.5 · 30 Temmuz 2026", doi_link("10.5281/zenodo.21704124")],
-    ["v0.4.0 · 10 Ağustos 2026 (tezin atıf yaptığı sürüm)", doi_link("10.5281/zenodo.21870009")],
+    ["v0.4.0 · 10 Ağustos 2026 (tezin ana hat sonuçları)", doi_link("10.5281/zenodo.21870009")],
+    ["v0.4.1 · 23 Kasım 2026 (ek denetimler ve kat ataması kayıtları)", doi_link("10.5281/zenodo.24453554")],
     ["Tüm sürümler (kavram DOI)", doi_link(meta.get("zenodo_doi", "10.5281/zenodo.20829027"))],
 ], kv=True)
 
