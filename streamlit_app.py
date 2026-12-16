@@ -18,6 +18,7 @@ st.set_page_config(page_title="Perovskit PCE — İKÇÜ", page_icon="🔬", lay
 ui.inject_css()
 
 meta = data.js("app_meta.json")
+katman = data.js("katman_denetimi.json")
 
 # Perovskit ABX₃ kafesi: köşelerde A, yüzlerde X, merkezde B (turuncu). st.html satır içi SVG'yi
 # temizlediği için logo statik dosyadan gelir (static/logo-kafes.svg).
@@ -33,13 +34,15 @@ st.sidebar.html(
     '</div>'
 )
 
-# --- ray: alt blok (tez sahibi + provenans mikro bloğu; CSS ile en alta taşınır)
+# --- ray: alt blok (tez sahibi + provenans mikro bloğu; CSS ile en alta taşınır). Model ve ana sonuçlar ile
+# aday listesi ayrı pipeline sürümlerinden gelir; ikisi ayrı satırda durur, ayrıntı 08 Provenans'ta.
 st.sidebar.html(
     '<div class="rail-foot">'
     '<div class="k">Yüksek lisans tezi</div>'
     '<div class="ad">İsmail Topçam</div>'
     f'<div class="m">R² 0,410 ± 0,016<br>{ui.tr(meta["n_temiz"], 0)} kayıt · seed {meta["seed"]}<br>'
-    f'commit {meta["pipeline_git_commit"][:8]} · {meta["hazirlama_zamani_utc"][:10]}</div>'
+    f'model v0.4.0 · {meta["pipeline_git_commit"][:7]}<br>'
+    f'aday listesi {katman["pipeline_surum"]} · {katman["pipeline_git_commit"][:7]}</div>'
     '</div>'
 )
 

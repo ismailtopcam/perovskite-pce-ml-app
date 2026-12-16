@@ -6,6 +6,7 @@ from lib import data, ui
 from lib.ui import tr
 
 meta = data.js("app_meta.json")
+katman = data.js("katman_denetimi.json")
 val = data.csv("validation_experiments.csv").set_index("ayar")
 cand = data.candidates()
 
@@ -115,13 +116,15 @@ with right:
     with ui.card():
         ui.h2("Provenans")
         ui.table([], [
-            ["Pipeline commit", f'<span class="m-mono">{meta["pipeline_git_commit"][:12]}</span>'],
+            ["Pipeline commit", f'<span class="m-mono">{meta["pipeline_git_commit"][:12]}</span> (v0.4.0)'],
+            ["Birincil aday listesi", f'<span class="m-mono">{katman["pipeline_git_commit"][:12]}</span> '
+                                      f'({katman["pipeline_surum"]})'],
             ["Veri hazırlama", meta["hazirlama_zamani_utc"][:10]],
-            ["Veri", f'<a href="https://www.perovskitedatabase.com">Perovskite Database</a> · '
+            ["Veri", f'{ui.ext_link("https://www.perovskitedatabase.com", "Perovskite Database")} · '
                      f'{tr(meta["n_ham"], 0)} kayıt (CC BY 4.0)'],
-            ["Kod", f'<a href="{meta.get("github_pipeline", "#")}">pipeline</a> · '
-                    f'<a href="{meta.get("github_app", "#")}">uygulama</a>'],
-            ["Arşiv", f'<a href="https://doi.org/{meta.get("zenodo_doi", "")}">{meta.get("zenodo_doi", "")}</a>'],
+            ["Kod", f'{ui.ext_link(meta.get("github_pipeline", "#"), "pipeline")} · '
+                    f'{ui.ext_link(meta.get("github_app", "#"), "uygulama")}'],
+            ["Arşiv", ui.ext_link(f'https://doi.org/{meta.get("zenodo_doi", "")}', meta.get("zenodo_doi", ""))],
         ], kv=True)
         ui.text('Ölçüm-sonrası değişkenler (Voc / Jsc / FF…) modele <strong>dâhil değildir</strong> → '
                 '<a href="Pipeline_Provenance" target="_self">08 Provenans</a>', mute=True)

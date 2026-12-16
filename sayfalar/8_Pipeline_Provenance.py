@@ -91,7 +91,7 @@ with ui.card():
         ["model.cbm SHA-256", f"<span class='m-mono'>{meta.get('model_cbm_sha256', '—')[:32]}…</span>"],
         ["model_ready_dataset.csv SHA-256", f"<span class='m-mono'>{meta['model_ready_sha256'][:32]}…</span>"],
         ["Ham veri anlık görüntüsü", f"{tr(meta['n_ham'], 0)} kayıt × 410 kolon · "
-                                     '<a href="https://doi.org/10.5281/zenodo.21643572">Zenodo DOI 10.5281/zenodo.21643572</a> '
+                                     f'{ui.ext_link("https://doi.org/10.5281/zenodo.21643572", "Zenodo DOI 10.5281/zenodo.21643572")} '
                                      "(SHA-256: pipeline README)"],
         ["Pipeline commit", f"<span class='m-mono'>{meta['pipeline_git_commit'][:12]}</span> (v0.4.0; 17 Ekim 2026 "
                             f"geçmiş yeniden yazımı öncesi kimliği {meta.get('pipeline_git_commit_eski', '')[:7]}; "
@@ -100,8 +100,8 @@ with ui.card():
                                   f"({katman['pipeline_surum']}; tez Bölüm 4.5). Üçlü desteği yalnız katman sırası mimari "
                                   f"etiketiyle uyumlu kayıtlardan sayılır: {katman['n_etiket_destekli']} → "
                                   f"{katman['n_birincil']} aday. Model ve aday puanları v0.4.0'a aittir."],
-        ["Kod arşivi", f'<a href="https://doi.org/{zdoi}">Zenodo DOI {zdoi}</a> · <a href="{gh_p}">pipeline deposu</a> · '
-                       f'<a href="{gh_a}">uygulama deposu</a>'],
+        ["Kod arşivi", f'{ui.ext_link(f"https://doi.org/{zdoi}", f"Zenodo DOI {zdoi}")} · '
+                       f'{ui.ext_link(gh_p, "pipeline deposu")} · {ui.ext_link(gh_a, "uygulama deposu")}'],
         ["DOI-grup CV sonucu", "R² = 0,410 ± 0,016 · MAE 3,12 · RMSE 4,02 — <strong>ölçüm-sonrası hiçbir değişken "
                                "modele dâhil değildir</strong>; şema katmanı bunu her koşuda zorlar."],
     ], kv=True)

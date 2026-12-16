@@ -520,6 +520,11 @@ def table(header, rows, right_cols=(), hi_row: int | None = None, kv: bool = Fal
     st.html("".join(h))
 
 
+def ext_link(url: str, label: str) -> str:
+    """Site dışına giden bağlantı; yeni sekmede açılır."""
+    return f'<a href="{url}" target="_blank" rel="noopener">{label}</a>'
+
+
 def flow(stages):
     """stages: [(başlık, açıklama)] → oklu aşama şeridi."""
     out = ['<div class="m-flow">']
@@ -534,7 +539,7 @@ def footer():
     st.html(
         '<div class="m-foot"><div>© 2026 İsmail Topçam — <span class="kurum">İzmir Kâtip Çelebi '
         'Üniversitesi</span>, Yazılım Mühendisliği YL tezi eşlik uygulaması.</div>'
-        '<div>Veri: <a href="https://www.perovskitedatabase.com">Perovskite Database</a> '
+        f'<div>Veri: {ext_link("https://www.perovskitedatabase.com", "Perovskite Database")} '
         '(Jacobsson vd., 2022 — CC BY 4.0, atıfla). Çıktılar araştırma ve eğitim amaçlıdır.</div></div>')
 
 

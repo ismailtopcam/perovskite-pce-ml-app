@@ -44,7 +44,7 @@ def fark(a: float, b: float, nd: int = 3) -> str:
 
 
 def doi_link(doi: str) -> str:
-    return f'<a href="https://doi.org/{doi}">{doi}</a>'
+    return ui.ext_link(f"https://doi.org/{doi}", doi)
 
 
 cv0, s0 = ham["gkf5"]["R2_mean"], ham["gkf5"]["R2_std"]
