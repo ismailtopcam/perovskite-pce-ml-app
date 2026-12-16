@@ -65,7 +65,7 @@ with left, ui.card():
     with e[0]:
         ph = st.empty()
         bg_unk = st.checkbox("bilinmiyor", key="p4_bg_unk")
-        bg = ph.number_input("Band gap (eV)", 1.0, 3.6, 1.60, 0.01, disabled=bg_unk)
+        bg = ph.number_input("Bant aralığı (eV)", 1.0, 3.6, 1.60, 0.01, disabled=bg_unk)
     with e[1]:
         ph = st.empty()
         at_unk = st.checkbox("bilinmiyor", key="p4_at_unk")
@@ -79,7 +79,7 @@ with left, ui.card():
         st.session_state["p4_submitted"] = True
     submitted = st.session_state.get("p4_submitted", False)
     ui.text("Ölçüm-sonrası hiçbir değişken (Voc, Jsc, FF…) modele girmez. \"bilinmiyor\" işaretlenen değer "
-            "eğitim medyanıyla doldurulur ve eksiklik bayrağı 1 olur.", mute=True)
+            "veri kümesi medyanıyla doldurulur ve eksiklik bayrağı 1 olur.", mute=True)
     if submitted and not all(oks.values()):
         hatalar = [s for s, ok in oks.items() if not ok]
         ui.box(f"<strong>Katsayı toplamı hatası:</strong> {', '.join(hatalar)}-site katsayı toplamı 1,00 olmalı "
@@ -133,9 +133,10 @@ with right:
                        f"(MAE eşik içinde {tr(ad['mae_inside'], 2)}, dışında {tr(ad['mae_outside'], 2)}; Bölüm 4.10). "
                        "Bu kutu bir güven göstergesi değil, bilgi notudur.", chip="Alan dışı", accent=True)
             if pred > fmeta["train_pce_max"] * 0.6:
-                ui.text(f"Not: eğitimdeki en yüksek PCE {tr(fmeta['train_pce_max'], 1)}. Ağaç modeller gözlenmemiş "
-                        "bölgede güvenilir ekstrapolasyon yapamaz; tahminler pratikte bu tavanın belirgin altında kalır "
-                        "(tez Bölüm 5.4).", mute=True)
+                ui.text(f"Not: eğitim bölmesindeki en yüksek kayıt {tr(fmeta['train_pce_max'], 1)}; bu kayıt iç mekân "
+                        "aydınlatmasında ölçülmüştür (tez Bölüm 3.4). Ağaç modeller gözlenmemiş bölgede güvenilir "
+                        "ekstrapolasyon yapamaz; tahminler pratikte bu değerin belirgin altında kalır (tez Bölüm 5.4).",
+                        mute=True)
 
         # --- veri desteği
         rec = data.records()
@@ -143,12 +144,28 @@ with right:
         uclu_n = int(((egitim["kova_arch"] == arch[1]) & (egitim["kova_ETL"] == etl[1]) &
                       (egitim["kova_HTL"] == htl[1])).sum())
         solv_n = int((egitim["kova_solv"] == solv[1]).sum())
+        # Katman sırası denetimi yalnız aday uzayındaki 18 üçlü için yapıldı (tez Bölüm 4.5); ötekilerde sonuç yok.
+        aday = data.candidates()
+        uclu = aday[(aday["arch"] == arch[0].removeprefix("arch_")) & (aday["ETL"] == etl[0].removeprefix("ETL_")) &
+                    (aday["HTL"] == htl[0].removeprefix("HTL_"))]
+        uyumlu_n = int(uclu["uyumlu_kayit"].iloc[0]) if len(uclu) else None
+        celiskili = uclu_n >= 5 and uyumlu_n is not None and uyumlu_n < 5
+        if uclu_n == 0:
+            destek = "hiç gözlenmedi"
+        elif uclu_n < 5:
+            destek = "seyrek (&lt;5)"
+        elif uyumlu_n is None:
+            destek = "≥ 5 kayıt · katman sırası denetlenmedi"
+        elif celiskili:
+            destek = f"etikete göre; katman sırası uyumlu {tr(uyumlu_n, 0)}"
+        else:
+            destek = f"≥ 5 · destekli, katman sırası uyumlu {tr(uyumlu_n, 0)} (Bölüm 4.5)"
         with ui.card():
             ui.kicker("Veri desteği", tone="ink")
-            u_fg = "var(--acc700)" if uclu_n < 5 else "var(--ink)"
+            u_fg = "var(--acc700)" if uclu_n < 5 or celiskili else "var(--ink)"
             ui.stats([
                 ("Mimari–ETL–HTL üçlüsü eğitimde", f'<span style="color:{u_fg}">{tr(uclu_n, 0)}<small> kayıt</small></span>',
-                 "hiç gözlenmedi" if uclu_n == 0 else ("seyrek (&lt;5)" if uclu_n < 5 else "≥ 5 · destekli (Bölüm 4.5)")),
+                 destek),
                 ("Çözücü sistemi eğitimde", f"{tr(solv_n, 0)}<small> kayıt</small>", "çözücü sisteminin eğitimdeki sıklığı"),
                 ("En yakın 5 komşuya uzaklık", tr(dist, 2), "ölçekli özellik uzayında"),
             ], border=False)
@@ -163,6 +180,10 @@ with right:
             elif uclu_n < 5:
                 ui.box(f"Bu üçlü eğitimde yalnızca {uclu_n} kez görüldü; tezin eğitim-desteği eşiğinin (≥5) altında "
                        "(Bölüm 4.5).", accent=True)
+            elif celiskili:
+                ui.box(f"Bu üçlü etikete göre {tr(uclu_n, 0)} eğitim kaydında görülüyor. Ancak katman sırası mimari "
+                       f"etiketiyle uyumlu kayıt sayısı {tr(uyumlu_n, 0)}. Tez bu üçlünün adaylarını birincil listeden "
+                       "çıkarmıştır (Bölüm 4.5).", accent=True)
 
         # --- yerel SHAP
         with ui.card():
@@ -213,8 +234,8 @@ with right:
                 f"Mimari / ETL / HTL / çözücü: <span class='m-mono'>{ui.esc(arch[1])}</span> / "
                 f"<span class='m-mono'>{ui.esc(etl[1])}</span> / <span class='m-mono'>{ui.esc(htl[1])}</span> / "
                 f"<span class='m-mono'>{ui.esc(solv[1])}</span>",
-                (f"Band gap: <strong>bilinmiyor işaretlendi → eğitim medyanı {tr(med['band_gap'], 2)} eV kullanıldı "
-                 f"+ eksiklik bayrağı = 1</strong>" if bg_unk else f"Band gap: {tr(bg, 2)} eV (girdiğiniz değer)"),
+                (f"Bant aralığı: <strong>bilinmiyor işaretlendi → veri kümesi medyanı {tr(med['band_gap'], 2)} eV "
+                 f"kullanıldı + eksiklik bayrağı = 1</strong>" if bg_unk else f"Bant aralığı: {tr(bg, 2)} eV (girdiğiniz değer)"),
                 (f"Tavlama sıcaklığı: <strong>bilinmiyor → medyan {tr(med['anneal_temp'], 0)} °C + bayrak</strong>"
                  if at_unk else f"Tavlama sıcaklığı: {tr(at, 0)} °C"),
                 (f"Tavlama süresi: <strong>bilinmiyor → medyan {tr(med['anneal_time'], 0)} dk + bayrak</strong>"
