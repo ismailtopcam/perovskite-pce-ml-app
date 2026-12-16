@@ -1,0 +1,13 @@
+{
+ "kural": "tum_uclular",
+ "esik_N": 5,
+ "n_aday": 756,
+ "n_etiket_destekli": 504,
+ "n_birincil": 378,
+ "pipeline_surum": "v0.4.2",
+ "pipeline_git_commit": "a71d8e99cb3cefb1320915632dcfd59697c10960",
+ "kaynak_sha256": {
+  "outputs/candidates_full/candidates_katman_bayraklari.csv": "b1a9a27e08c0fc64be1f0ecf10863faf8c4070d4c1b7faf177a03bef127e0537",
+  "outputs/candidates_full/primary_designation_katman.json": "f94c2b1ba3fe634df7999789ab4d157858b7edd6d2bb4bb2952706ce365b7b05"
+ }
+}

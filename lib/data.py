@@ -27,7 +27,10 @@ def doi_summary() -> pd.DataFrame:
 
 @st.cache_data(show_spinner=False)
 def candidates() -> pd.DataFrame:
-    return pd.read_parquet(DATA / "candidates.parquet")
+    """Adaylar + katman sırası denetimi (``birincil``, ``uyumlu_kayit``, ``celisen_kayit``; tez Bölüm 4.5)."""
+    return pd.read_parquet(DATA / "candidates.parquet").merge(
+        pd.read_csv(DATA / "candidates_katman.csv"),
+        on=["A", "B", "X", "arch", "ETL", "HTL"], how="left", validate="one_to_one")
 
 
 @st.cache_data(show_spinner=False)

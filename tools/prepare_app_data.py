@@ -21,6 +21,7 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
+from katman_denetimi_ekle import ekle as katman_denetimi_ekle
 from sklearn.model_selection import GroupKFold, GroupShuffleSplit
 from sklearn.neighbors import NearestNeighbors
 from sklearn.preprocessing import StandardScaler
@@ -250,6 +251,8 @@ ad_thr = conf["applicability_domain"]["threshold"]
 cand["alan_ici"] = cand["knn_uzaklik"] <= ad_thr
 cand.to_parquet(OUT / "candidates.parquet", index=False)
 print(f"[prep] candidates: {cand.shape}; alan ici: {int(cand['alan_ici'].sum())}/756")
+# birincil liste: uclu destegi yalniz katman sirasi etiketle uyumlu egitim kayitlarindan sayilir (tez Bolum 4.5)
+katman_denetimi_ekle(PIPE, OUT)
 
 # ---------------- 7) Canli tahmin varliklar: model + ozellikler + AD referansi ----------------
 model.save_model(str(OUT / "model.cbm"))
