@@ -166,6 +166,7 @@ ui.flow([
     ("v0.4.0", f"10 Ağustos 2026 · kanonik DOI anahtarı · commit {meta['pipeline_git_commit'][:7]}"),
     ("v0.4.1", "23 Kasım 2026 · sonuçları değiştirmeyen ek denetimler · ana hat yeniden koşulmadı"),
     ("v0.4.2", "15 Aralık 2026 · katman sırası denetimli birincil aday listesi · ana hat yeniden koşulmadı"),
+    ("v0.4.3", "16 Aralık 2026 · kod temizliği ve genişletilmiş testler · hat ham veriden yeniden koşuldu, ana hat değerleri aynı"),
 ])
 ui.table([], [
     ["v0.3.4 · 28 Temmuz 2026", doi_link("10.5281/zenodo.21639239")],
@@ -173,6 +174,7 @@ ui.table([], [
     ["v0.4.0 · 10 Ağustos 2026 (tezin ana hat sonuçları)", doi_link("10.5281/zenodo.21870009")],
     ["v0.4.1 · 23 Kasım 2026 (ek denetimler ve kat ataması kayıtları)", doi_link("10.5281/zenodo.24453554")],
     ["v0.4.2 · 15 Aralık 2026 (katman sırası denetimli aday listesi)", doi_link("10.5281/zenodo.25238027")],
+    ["v0.4.3 · 16 Aralık 2026 (kod temizliği ve yinelenen cihaz denetimi)", doi_link("10.5281/zenodo.25278090")],
     ["Tüm sürümler (kavram DOI)", doi_link(meta.get("zenodo_doi", "10.5281/zenodo.20829027"))],
     [f"Veri anlık görüntüsü · 28 Temmuz 2026 ({tr(meta['n_ham'], 0)} kayıt)", doi_link("10.5281/zenodo.21643572")],
 ], kv=True)
