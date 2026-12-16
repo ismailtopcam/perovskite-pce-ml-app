@@ -23,8 +23,8 @@ ui.page_header(
     "02 — Doğrulama Deneyleri · Tez Bölüm 3.13 ve 4.3",
     "Kararları siz verin.",
     "Aynı veri, aynı model: yalnızca bölme yöntemi ve özellik kümesi değiştirildiğinde R² "
-    f"<strong>{tr(c14[0], 3)} ile {tr(leak_r2, 3)}</strong> arasında değişir. Başarım, algoritmadan çok bu "
-    "kararların ürünüdür.",
+    f"<strong>{tr(c14[0], 3)} ile {tr(leak_r2, 3)}</strong> arasında değişir. Raporlanan başarım, karşılaştırılan "
+    "gradyan artırma modelleri arasındaki seçimden çok bu kararlara bağlıdır.",
 )
 
 left, right = st.columns([5, 7], gap="medium")
@@ -38,8 +38,8 @@ with left, ui.card():
     ui.kicker("2 · Özellik kümesi", "Deney B", tone="ink")
     ozellik = st.segmented_control("Özellik kümesi", ["Ölçüm-öncesi 77 özellik", "+ Voc, Jsc, FF"],
                                    default="Ölçüm-öncesi 77 özellik", label_visibility="collapsed")
-    ui.text("Voc × Jsc × FF ≈ PCE: bu üçlü, hedefin kendisini dolaylı taşır — sentez öncesi bilinemez.",
-            mute=True)
+    ui.text("PCE = Voc × Jsc × FF / Pin (Pin: gelen ışığın güç yoğunluğu). Bu üçlü hedefi neredeyse belirler; "
+            "ölçümden gelir ve sentez öncesinde bilinemez.", mute=True)
 
     grup = (bolme or "DOI").startswith("DOI")
     safe = (ozellik or "Ölçüm").startswith("Ölçüm")
@@ -120,9 +120,11 @@ with right:
             ("RMSE (puan)", tr(rmse, 2)),
             ("%90 bandı", f"±{tr(HW, 2)}"),
         ], border=False)
-        ui.text(f"Literatürdeki 0,70+ skorlarla tezin {tr(grup_r2, 3)}'u arasındaki farkın büyük bölümü model "
-                "kalitesi değil, <strong>protokol</strong> farkıdır (tez Tablo 2.1; Kapoor ve Narayanan, 2023).",
-                mute=True)
+        ui.text("Perovskite Database'in geniş alt kümelerinde, yayına göre gruplama bildirilmeyen tek bölmeli "
+                "kurulumlarda R² yaklaşık 0,70–0,75 bandındadır (tez Tablo 2.1). Bu değerler başka alt küme ve "
+                f"özelliklerle elde edilmiştir; {tr(grup_r2, 3)} ile <strong>doğrudan kıyaslanamaz</strong>. Burada "
+                f"ölçülen {tr(rast_r2 - grup_r2, 3)} puanlık iyimserlik de o çalışmalara doğrudan taşınamaz (tez "
+                "Bölüm 5.5).", mute=True)
 
 with st.expander("Holdout dağılımı — gerçek – tahmin serpmesi ve hata dağılımı"):
     l, r = st.columns(2, gap="large")

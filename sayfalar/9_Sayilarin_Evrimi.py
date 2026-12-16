@@ -54,6 +54,11 @@ iyim1 = deney("rastgele") - cv1
 komp1 = deney("kompozisyon")
 tavan1 = float(cand["Predicted_PCE"].max())
 asim1 = int(g["n_records_split_cv"]) + int(g["n_records_split_holdout"])
+# v0.4.2: önceki listenin çeşitlendirilmiş ilk 10'undan kaçı birincil liste dışında kaldı (tez Bölüm 4.5)
+n_destek, n_birincil = int(cand["uyumlu_N5"].sum()), int(cand["birincil"].sum())
+onceki10 = (cand[cand["uyumlu_N5"]].sort_values("Predicted_PCE", ascending=False)
+            .drop_duplicates(["A", "B", "X", "HTL"]).head(10))
+n_dusen = int((~onceki10["birincil"]).sum())
 folds0, folds1 = ham["gkf5"]["R2_folds"], pcv["global_folds"]
 
 ui.page_header(
@@ -160,21 +165,24 @@ ui.flow([
     ("v0.3.0 – v0.3.5", "17–30 Temmuz 2026 · ham DOI anahtarı · bildiri değerleri"),
     ("v0.4.0", f"10 Ağustos 2026 · kanonik DOI anahtarı · commit {meta['pipeline_git_commit'][:7]}"),
     ("v0.4.1", "23 Kasım 2026 · sonuçları değiştirmeyen ek denetimler · ana hat yeniden koşulmadı"),
+    ("v0.4.2", "15 Aralık 2026 · katman sırası denetimli birincil aday listesi · ana hat yeniden koşulmadı"),
 ])
 ui.table([], [
     ["v0.3.4 · 28 Temmuz 2026", doi_link("10.5281/zenodo.21639239")],
     ["v0.3.5 · 30 Temmuz 2026", doi_link("10.5281/zenodo.21704124")],
     ["v0.4.0 · 10 Ağustos 2026 (tezin ana hat sonuçları)", doi_link("10.5281/zenodo.21870009")],
     ["v0.4.1 · 23 Kasım 2026 (ek denetimler ve kat ataması kayıtları)", doi_link("10.5281/zenodo.24453554")],
+    ["v0.4.2 · 15 Aralık 2026 (katman sırası denetimli aday listesi)", doi_link("10.5281/zenodo.25238027")],
     ["Tüm sürümler (kavram DOI)", doi_link(meta.get("zenodo_doi", "10.5281/zenodo.20829027"))],
+    [f"Veri anlık görüntüsü · 28 Temmuz 2026 ({tr(meta['n_ham'], 0)} kayıt)", doi_link("10.5281/zenodo.21643572")],
 ], kv=True)
 
 # ---------------------------------------------------------------- sonradan eklenen denetimler
-ui.kicker("Sonradan eklenen denetimler", sub="hiçbiri tezin nitel sonucunu değiştirmedi", tone="ink")
+ui.kicker("Sonradan eklenen denetimler", sub="başarım sonuçlarını değiştirmediler; aday listesi katman sırası denetimiyle daraldı", tone="ink")
 ui.list_rows([
     ("Kat içi ön işleme · Bölüm 3.7",
      f"Ön işleme her katta yalnızca eğitim kısmından öğrenildiğinde R² {tr(pcv['foldlocal_mean'], 4)}; global "
-     f"ön işlemeyle {tr(pcv['global_mean'], 4)}. Fark {tr(abs(pcv['delta']), 4)}."),
+     f"ön işlemeyle {tr(pcv['global_mean'], 4)}. Fark {tr(abs(pcv['delta']), 4)}. Bu, iki uygulamanın ortalama farkıdır."),
     ("Model ailesi seçimi · Bölüm 4.2",
      "İç içe (nested) grup-CV, dış 5 / iç 3 kat: R² 0,408 ± 0,017; beş dış katın dördünde CatBoost seçildi."),
     ("Aydınlatma koşulu · Bölüm 4.2",
@@ -184,8 +192,12 @@ ui.list_rows([
      f"HistGBM'de ayarlı ve varsayılan yapılandırma {tr(tun['tuned_cv_r2'][0], 4)} ile aynı skoru verdi; CatBoost "
      "araması temel yapılandırmayı seçti."),
     ("Tarama belirsizliği · Bölüm 4.6",
-     "Yayınlara göre kümeli bootstrap (1.000 tekrar): Spearman korelasyonu için %95 aralığı 0,57–0,65; ilk %5'te "
+     "Yayınlara göre kümeli bootstrap (1.000 tekrar): Spearman korelasyonu için %95 aralığı 0,56–0,65; ilk %5'te "
      "PCE ≥ 18 zenginleşmesi 3,2–5,0 kat."),
+    ("Aday listesinde katman sırası · Bölüm 4.5",
+     f"Destek yalnız katman sırası mimari etiketiyle uyumlu kayıtlardan sayılınca birincil liste {tr(n_destek, 0)} "
+     f"adaydan {tr(n_birincil, 0)} adaya iner. Önceki ilk 10'un {n_dusen} satırı (p-i-n etiketli) listeden çıkar; en "
+     "yüksek tahmin değişmez."),
     ("Veri bağlamı · Bölüm 3.1, 5.7",
      "Temiz kümenin %98,4'ü 2020 ve öncesinde yayımlanmış kayıtlardan gelir; ters ve ileri taramanın birlikte "
      "raporlandığı 8.338 kayıtta ters tarama PCE'si medyanda 0,66 puan yüksektir."),
@@ -202,6 +214,6 @@ ui.stats([
 ], small=True)
 
 ui.tez_notu("Bölüm 3.15, 5.7, 5.8",
-            "Bildiri değerleri v0.3.x'e, tez değerleri v0.4.0'a aittir; iki sürüm arasındaki farklar kat gürültüsü "
-            "içinde kalır ve nitel sonuçları değiştirmez.")
+            "Bildiri değerleri v0.3.x'e, tezin ana hat değerleri v0.4.0'a, birincil aday listesi v0.4.2'ye aittir. "
+            "v0.3.x ile v0.4.0 arasındaki farklar kat gürültüsü içinde kalır ve nitel sonuçları değiştirmez.")
 ui.footer()

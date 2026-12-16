@@ -10,7 +10,9 @@ meta = data.js("app_meta.json")
 manifests = data.js("manifests.json")
 p = data.js("pipeline_cv_results.json")
 d = data.js("doi_normalizasyon_duyarlilik.json")
+katman = data.js("katman_denetimi.json")
 n_man = len(manifests)
+n_global = sum(g > k for g, k in zip(p["global_folds"], p["foldlocal_folds"]))   # global kurulumun önde olduğu kat
 
 ui.page_header(
     "08 — Pipeline & Provenans · Tez Bölüm 3.15",
@@ -65,10 +67,11 @@ st.dataframe(pd.DataFrame(rows).sort_values("Zaman (UTC)"), hide_index=True, wid
 ui.kicker("Bağımsız denetim özetleri", tone="ink")
 a, b, c = st.columns(3, gap="medium")
 with a, ui.card():
-    ui.text(f"<strong>Ön-işleme sızıntısı testi</strong> <span style='color:var(--n700)'>· Bölüm 3.7</span><br>"
+    ui.text(f"<strong>Kat-içi ön işleme denetimi</strong> <span style='color:var(--n700)'>· Bölüm 3.7</span><br>"
             f"Global matris R² <strong>{tr(p['global_mean'], 4)}</strong> · kat-içi Pipeline R² "
-            f"<strong>{tr(p['foldlocal_mean'], 4)}</strong> · fark <strong>{tr(abs(p['delta']), 4)}</strong> — "
-            "ön-işleme sızıntısı ihmal edilebilir.")
+            f"<strong>{tr(p['foldlocal_mean'], 4)}</strong> · ortalama fark <strong>{tr(abs(p['delta']), 4)}</strong>. "
+            f"Fark {n_global} katta global, {len(p['global_folds']) - n_global} katta kat-içi kurulum lehinedir. "
+            "Karşılaştırma, global ön işlemenin başarımı ölçülebilir biçimde yükselttiğine işaret etmez.")
 with b, ui.card():
     ui.text(f"<strong>DOI normalizasyon duyarlılığı</strong> <span style='color:var(--n700)'>· Bölüm 5.7</span><br>"
             f"GroupKFold <strong>{tr(d['raw_groups']['gkf5']['R2_mean'], 3)} → "
@@ -77,8 +80,8 @@ with b, ui.card():
             "(ham → normalize gruplar); fark kat gürültüsü içinde.")
 with c, ui.card():
     ui.text("<strong>CatBoost ızgara araması</strong> <span style='color:var(--n700)'>· Bölüm 4.8</span><br>"
-            "Grup-güvenli arama temel yapılandırmayı seçti; 5-katta fark <strong>0,000</strong>. Sınırlayıcı etken "
-            "hiperparametre değil veri yapısı.")
+            "Grup-güvenli arama temel yapılandırmayı seçti. Seçilen ayar temel ayarla aynı olduğundan fark tanım gereği "
+            "<strong>sıfırdır</strong>. Sonuç, denenen ızgarayla sınırlıdır.")
 
 with ui.card():
     ui.kicker("Model ve veri kimliği", tone="ink")
@@ -87,10 +90,16 @@ with ui.card():
         ["Model", "CatBoost 1.2.10 — iterations 500 · depth 6 · lr 0,05 · seed 42"],
         ["model.cbm SHA-256", f"<span class='m-mono'>{meta.get('model_cbm_sha256', '—')[:32]}…</span>"],
         ["model_ready_dataset.csv SHA-256", f"<span class='m-mono'>{meta['model_ready_sha256'][:32]}…</span>"],
-        ["Ham veri anlık görüntüsü", f"{tr(meta['n_ham'], 0)} kayıt × 410 kolon (SHA-256: pipeline README)"],
+        ["Ham veri anlık görüntüsü", f"{tr(meta['n_ham'], 0)} kayıt × 410 kolon · "
+                                     '<a href="https://doi.org/10.5281/zenodo.21643572">Zenodo DOI 10.5281/zenodo.21643572</a> '
+                                     "(SHA-256: pipeline README)"],
         ["Pipeline commit", f"<span class='m-mono'>{meta['pipeline_git_commit'][:12]}</span> (v0.4.0; 17 Ekim 2026 "
                             f"geçmiş yeniden yazımı öncesi kimliği {meta.get('pipeline_git_commit_eski', '')[:7]}; "
                             "koşu-manifestlerindeki d6ce55f'in yeni karşılığı 6eba260)"],
+        ["Birincil aday listesi", f"<span class='m-mono'>{katman['pipeline_git_commit'][:12]}</span> "
+                                  f"({katman['pipeline_surum']}; tez Bölüm 4.5). Üçlü desteği yalnız katman sırası mimari "
+                                  f"etiketiyle uyumlu kayıtlardan sayılır: {katman['n_etiket_destekli']} → "
+                                  f"{katman['n_birincil']} aday. Model ve aday puanları v0.4.0'a aittir."],
         ["Kod arşivi", f'<a href="https://doi.org/{zdoi}">Zenodo DOI {zdoi}</a> · <a href="{gh_p}">pipeline deposu</a> · '
                        f'<a href="{gh_a}">uygulama deposu</a>'],
         ["DOI-grup CV sonucu", "R² = 0,410 ± 0,016 · MAE 3,12 · RMSE 4,02 — <strong>ölçüm-sonrası hiçbir değişken "

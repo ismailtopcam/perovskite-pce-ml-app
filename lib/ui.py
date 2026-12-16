@@ -541,7 +541,7 @@ def footer():
 def sci_limit_box():
     box('<p><strong>Bu çıktı deneysel doğrulama yerine geçmez.</strong> Model, literatür kayıtlarından '
         'öğrenilen istatistiksel örüntülere dayalı bir önceliklendirme aracıdır; ağaç tabanlı modeller '
-        'eğitim dağılımının dışına ekstrapolasyon yapamaz (tez Bölüm 5.4). Tahminler faz kararlılığı, film '
+        'eğitim dağılımının dışına güvenilir ekstrapolasyon yapamaz (tez Bölüm 5.4). Tahminler faz kararlılığı, film '
         'morfolojisi ve uzun dönem stabilite gibi ölçütlerle birlikte, uzman değerlendirmesiyle '
         'yorumlanmalıdır. %90 aralıklar DOI-grup-güvenli conformal kalibrasyonla hesaplanmıştır (tez '
         'Bölüm 4.10); elle girilen tarifler için kesin garanti değil, veriye dayalı belirsizlik '

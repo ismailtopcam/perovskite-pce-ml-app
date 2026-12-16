@@ -6,6 +6,10 @@ from lib import data, ui
 from lib.ui import tr
 
 meta = data.js("app_meta.json")
+cand = data.candidates()
+birincil = cand[cand["birincil"]]
+train_max = float(data.js("features.json")["train_pce_max"])
+HW90 = float(data.js("conformal.json")["marginal"]["90"]["half_width"])
 
 ui.page_header(
     "Kullanım Rehberi · Uzman olmayan ziyaretçiler için",
@@ -24,35 +28,39 @@ with left:
          "Tezin ana savı ve dört temel sayı; diğer tüm sayfalar bu sayıların nereden geldiğini açar."),
         ("01", "Veri Hattı", "· Bölüm 3.4–3.6, 4.1",
          f"{tr(meta['n_ham'], 0)} ham kaydın {tr(meta['n_temiz'], 0)} temiz kayda dönüşümü. Kayıt gezgininde bir "
-         "kayda tıklayın; uygulama o kayda ne yapıldığını tek tek söyler (\"band gap medyanla dolduruldu\", "
+         "kayda tıklayın; uygulama o kayda ne yapıldığını tek tek söyler (\"bant aralığı medyanla dolduruldu\", "
          "\"DOI grubu atandı\"…). Elenen kayıtlar sekmesi hattın kimseyi sessizce silmediğinin kanıtıdır: "
          f"{tr(meta['n_elenen'], 0)} kaydın her birinin eleme nedeni yazılıdır. Veri temizliği burada camdan bir kutudur."),
         ("02", "Doğrulama Deneyleri", "· Bölüm 3.13, 4.3",
          "Merkez bulgu: aynı veri ve aynı modelle yalnızca değerlendirme kararları değiştirildiğinde skor "
          "nasıl değişir? Rastgele bölme skoru 0,481'e çıkarır (kardeş-cihaz sızıntısından gelen iyimserlik); "
-         "+Voc/Jsc/FF 0,937 yapar (cevabı içeren değişkenlerden kopyalama). Literatürdeki 0,70+ skorlarla "
-         "tezin 0,410'u arasındaki farkın büyük bölümü model kalitesi değil, <strong>protokol</strong> farkıdır."),
+         "+Voc/Jsc/FF 0,937 yapar (cevabı içeren değişkenlerden kopyalama). Yayına göre gruplama bildirmeyen "
+         "çalışmalardaki 0,70–0,75 değerleri başka alt küme ve özelliklerle elde edilmiştir; 0,410 ile "
+         "<strong>doğrudan kıyaslanamaz</strong> (Bölüm 5.5)."),
         ("03", "Model Karşılaştırma", "· Bölüm 3.9, 4.2",
          "Altı algoritma (CatBoost, HistGBM, XGBoost, LightGBM, Random Forest, Ridge) aynı kurallarla yarışır. "
-         "İlk dört çubuğun neredeyse eşit olması sayfanın asıl mesajıdır: yarışı algoritma kazandırmaz; "
-         "belirleyici olan <strong>veri ve doğrulama tasarımıdır</strong>. CatBoost'un farkı istatistiksel "
-         "gürültü düzeyindedir."),
+         "İlk dört çubuğun neredeyse eşit olması sayfanın asıl mesajıdır: raporlanan başarım, bu dört gradyan "
+         "artırma modeli arasındaki seçimden çok <strong>doğrulama ve özellik kararlarına</strong> bağlıdır. "
+         "CatBoost'un farkı katlar arası standart sapmanın altındadır."),
         ("04", "Tahmin Aracı", "· Bölüm 3.12, 4.10",
          "Kendi sanal hücre tarifinizi kurup modelden tahmin alın. Üç şeye birden bakın: tahmini PCE (tek "
-         "sayı, tek başına yanıltıcı); %90 aralık (± ~6,7 puan geniştir — bu genişlik modelin değil, literatür "
-         "verisindeki gürültünün eseridir); eğitim-uzayına uzaklık uyarısı (tarif modelin hiç görmediği "
-         "bölgedeyse uygulama sizi turuncu kutuyla uyarır). SHAP satırları bu tahmini neyin yükseltip "
-         "düşürdüğünü gösterir. <strong>Hiçbir çıktı deneysel doğrulama yerine geçmez.</strong>"),
+         f"sayı, tek başına yanıltıcı); %90 aralık (yaklaşık ±{tr(HW90, 1)} puan; genişliği geçmiş test kayıtlarındaki "
+         "tahmin hatalarının büyüklüğünü yansıtır); eğitim-uzayına uzaklık uyarısı (tarif eğitim verisinin yoğun "
+         "bölgesinin dışındaysa uygulama turuncu kutuyla uyarır). Seçilen mimari–ETL–HTL üçlüsünün eğitim desteği "
+         "de yazılır. SHAP satırları bu tahmini neyin yükseltip düşürdüğünü gösterir. "
+         "<strong>Hiçbir çıktı deneysel doğrulama yerine geçmez.</strong>"),
         ("05", "Gerçek – Tahmin", "· Bölüm 4.7",
          f"Modelin eğitimde hiç görmediği {tr(meta['n_holdout'], 0)} kayıtta (holdout) tahminlerle gerçek "
          "ölçümlerin karşılaştırması. En isabetli / tipik / en hatalı kayıtlarla gezin; \"Model nerede "
-         "yanılıyor?\" hatanın hangi malzeme bölgelerinde yoğunlaştığını gösterir. Model kanonik FA-Pb-I "
-         "bölgesinde güçlü, az örneklenmiş bölgelerde zayıftır — beklenen ve tezde tartışılan örüntü."),
+         "yanılıyor?\" hatanın malzeme bölgelerine göre nasıl değiştiğini gösterir. En büyük sapmalar iki uçta "
+         "toplanır: iç mekân aydınlatmasında ölçülen %30 üzeri kayıtlar ve çok düşük PCE raporlanan cihazlar."),
         ("06", "Aday Tarayıcı", "· Bölüm 3.12, 4.5, 4.10",
-         "Modelin taradığı 756 hipotetik kompozisyon; her biri tahmin, belirsizlik aralığı, eğitim desteği ve "
-         "veri-yoğunluğu bilgisiyle. En yüksek tahmin 17,95 — eğitimdeki en yüksek PCE'nin (33,0) çok altında. Bu bir "
-         "hata değil, ağaç tabanlı modellerin bilinen sınırıdır: liste <strong>bilinen iyi bölgenin yeniden "
-         "bulunmasıdır</strong>; deneysel taramayı daraltma aracı olarak okunmalıdır."),
+         f"Modelin puanladığı {tr(len(cand), 0)} hipotetik yapılandırma; her biri tahmin, belirsizlik aralığı ve eğitim "
+         f"desteğiyle. Sayfa birincil listeyle açılır: eğitim desteği ve katman sırası denetiminden geçen "
+         f"{tr(len(birincil), 0)} aday. En yüksek tahmin bu listede {tr(birincil['Predicted_PCE'].max(), 2)}, filtresiz "
+         f"uzayda {tr(cand['Predicted_PCE'].max(), 2)} olur. İkisi de eğitimdeki en yüksek kaydın ({tr(train_max, 1)}; iç "
+         "mekân ölçümü) çok altındadır. Adayların hiçbiri bu çalışmada üretilip ölçülmemiştir. Liste <strong>bilinen "
+         "yüksek verim bölgesinin yeniden bulunmasıdır</strong>; deneysel taramayı daraltmaya yarar."),
         ("07", "DOI Gezgini", "· Bölüm 3.8, 5.7",
          "Verinin yayın (DOI) düzeyindeki yapısı ve tezin en kritik kuralı: aynı kanonik DOI anahtarını taşıyan "
          "kayıtlar asla eğitim ile testin ikisine birden düşmez. Bir yayın seçin; uygulama eğitimde mi "
@@ -67,7 +75,7 @@ with left:
          "ICRAS 2026 bildirisindeki sayıların (ham DOI anahtarlı v0.3.x) tezdeki sayılarla (kanonik DOI anahtarlı "
          "v0.4.0) karşılaştırması. 44 DOI yazım varyantının birleştirilmesi kat sınırını aşan kayıtları sıfırladı; "
          "CV R² 0,413'ten 0,410'a indi. Farklar katlar arası standart sapmanın altında kalır ve nitel sonuçları "
-         "değiştirmez."),
+         "değiştirmez. Sürüm zinciri ile sonradan eklenen denetimler de bu sayfadadır."),
     ], numbered=True)
 
     with ui.card():
@@ -85,8 +93,9 @@ with left:
             "bir işaret; laboratuvar doğrulamasının yerine geçmez.</p>"
             "<p><strong>Sayılar tezle birebir aynı mı?</strong> Evet. Uygulamanın tüm veri dosyaları tezin kod "
             "deposundan (<span class='m-mono'>perovskite-pce-ml-thesis</span>) deterministik olarak üretilir; üretim "
-            "betiği bölmeleri yeniden kurup bilinen değerlerle doğrular, uyuşmazlıkta durur. 08 Provenans hangi "
-            "commit'ten üretildiğini gösterir.</p>"
+            "betiği bölmeleri yeniden kurup bilinen değerlerle doğrular, uyuşmazlıkta durur. Model ve ana sonuçlar "
+            "v0.4.0 sürümünden, birincil aday listesi v0.4.2 sürümünden gelir. 08 Provenans hangi commit'lerden "
+            "üretildiğini gösterir.</p>"
         )
 
 with right:

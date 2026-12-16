@@ -95,7 +95,8 @@ with ui.card():
         f"<strong>{tr(g['n_collisions_split_holdout'] + g['n_collisions_split_cv'], 0)}</strong>, kanonik anahtar "
         f"düzeyinde sınırı aşan kayıt <strong>{tr(g['n_records_split_cv'], 0)}</strong>. Temiz test MAE'si "
         f"{tr(k['mae_clean'], 2)} puan. Ham-anahtar (v0.3.x) davranışı duyarlılık katmanında korunur; normalizasyonun "
-        "skora etkisi kat gürültüsü içinde kalmıştır (08 Provenans). Bu kusur ölçüldü, belgelenmiş kalıntı "
-        "risk olarak raporlandı.")
+        "skora etkisi kat gürültüsü içinde kalmıştır (08 Provenans). Kanonik gruplama, DOI yazım farklarından doğan "
+        "sınır aşımını giderir. Aynı laboratuvarın farklı yayınları arasındaki olası benzerlik ise kalıntı risk olarak "
+        "sürer.")
 
 ui.footer()

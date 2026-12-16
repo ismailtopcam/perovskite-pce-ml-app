@@ -58,12 +58,12 @@ with left, ui.card():
             "sözleşmesi: hiçbir kayıt sessizce kaybolmaz.", mute=True)
 with right, ui.card():
     ui.kicker("Eksik değer doldurma oranları", "bayrakla izlenir · eksen 0–30", tone="ink")
-    imp = [("Band gap", 100 * rec["band_gap_dolduruldu"].mean()),
+    imp = [("Bant aralığı", 100 * rec["band_gap_dolduruldu"].mean()),
            ("Tavlama süresi", 100 * rec["tavlama_sure_dolduruldu"].mean()),
            ("Tavlama sıcaklığı", 100 * rec["tavlama_sicaklik_dolduruldu"].mean())]
     ui.bar_rows([dict(name=n, value=v, value_str=f"%{tr(v, 1)}", tone="blue2", bold=False) for n, v in imp],
                 vmax=30.0, slim=True)
-    ui.text("Doldurulan her değer (band gap, tavlama sıcaklığı/süresi → eğitim medyanı) modele ayrı bir "
+    ui.text("Doldurulan her değer (bant aralığı, tavlama sıcaklığı/süresi → veri kümesi medyanı) modele ayrı bir "
             "<strong>eksiklik bayrağı</strong> olarak bildirilir; hattın hiçbir kararı görünmez değildir.",
             mute=True)
 
@@ -112,7 +112,7 @@ with tab_gezgin:
             "yaptığını görün.", mute=True)
     f1, f2, f3, f4 = st.columns(4)
     pce_r = f1.slider("PCE aralığı", 0.0, 35.0, (0.0, 35.0), 0.5)
-    bg_r = f2.slider("Band gap (eV)", 1.0, 3.6, (1.0, 3.6), 0.05)
+    bg_r = f2.slider("Bant aralığı (eV)", 1.0, 3.6, (1.0, 3.6), 0.05)
     arch_sel = f3.multiselect("Mimari", rec["mimari"].value_counts().index.tolist()[:10], placeholder="Tümü")
     bolme_sel = f4.multiselect("Bölme", ["eğitim", "holdout-test"], placeholder="Tümü")
     f5, f6, f7, f8 = st.columns(4)
@@ -153,7 +153,7 @@ with tab_gezgin:
                 chip="Kayıt durumu: modellemeye alındı", tone="blue")
         with d2, ui.card():
             islemler = []
-            for flag, ad, val in [("band_gap_dolduruldu", "Band gap", r["band_gap"]),
+            for flag, ad, val in [("band_gap_dolduruldu", "Bant aralığı", r["band_gap"]),
                                   ("tavlama_sicaklik_dolduruldu", "Tavlama sıcaklığı", r["tavlama_sicaklik"]),
                                   ("tavlama_sure_dolduruldu", "Tavlama süresi", r["tavlama_sure"])]:
                 if r[flag]:

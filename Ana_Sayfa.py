@@ -14,7 +14,7 @@ r2_std = float(val.loc["DOI_grup_KFold", "R2_std"])
 r2_rast = float(val.loc["rastgele_KFold", "R2_mean"])
 r2_leak = float(val.loc["leakage_ON (+Voc,Jsc,FF)", "R2_mean"])
 r2_komp = float(val.loc["kompozisyon (14 ozellik)", "R2_mean"])
-n_destek = int(cand["uyumlu_N5"].sum())
+n_birincil = int(cand["birincil"].sum())
 
 # --- kahraman: sav + lede + düğmeler | tek grafikte sav
 left, right = st.columns([7, 6], gap="large")
@@ -72,7 +72,8 @@ ui.stats([
      "yayın-ayrık 5-kat CV — dürüst ölçüm", "blue"),
     ("Rastgele bölme iyimserliği", f"+{tr(r2_rast - r2_grup, 3)}",
      f"kardeş-cihaz sızıntısı skoru {tr(r2_rast, 3)}'e çıkarır", "acc"),
-    ("Aday kompozisyon", tr(len(cand), 0), f"{tr(n_destek, 0)}'ü eğitimde ≥5 kayıtla destekli"),
+    ("Aday kompozisyon", tr(len(cand), 0),
+     f"birincil liste {tr(n_birincil, 0)} aday: eğitim desteği ≥5, katman sırası denetimli"),
 ], big=True)
 
 st.html('<div style="height:6px"></div>')

@@ -18,9 +18,10 @@ Ana pipeline deposu: <https://github.com/ismailtopcam/perovskite-pce-ml-thesis>
 | 03 | Modeller | 6 modelin DOI-grup CV / holdout başarımları |
 | 04 | Tahmin Aracı | Sanal cihaz tarifi → PCE + conformal %90 aralık + eğitim-uzayına uzaklık + **yerel SHAP** |
 | 05 | Gerçek – Tahmin | 8.355 holdout kaydında hata analizi; segment bazlı "model nerede yanılıyor" |
-| 06 | Aday Tarayıcı | 756 adayın aralıklı, eğitim-destekli ve dürüst-uyarılı keşfi |
+| 06 | Aday Tarayıcı | 756 adayın aralıklı ve dürüst-uyarılı keşfi; katman sırası denetimli birincil liste (378 aday) |
 | 07 | DOI Gezgini | Yayın-düzeyi izlenebilirlik; grup-güvenli bölmenin somut görünümü |
 | 08 | Provenans | Koşu-manifestleri, sürüm/seed kaydı, bağımsız denetim özetleri, model ve veri kimliği |
+| 09 | Sayıların Evrimi | Bildiriden teze ana sayılar (ham ve kanonik DOI anahtarı), sürüm zinciri, sonradan eklenen denetimler |
 
 Sayfa dosya adları ve URL'ler (`/Veri_Hatti`, `/Dogrulama_Deneyleri`, …) değişmez; rayda görünen
 başlıklar `streamlit_app.py` içinde tanımlanır.
@@ -82,6 +83,13 @@ Betik; bölmeleri (seed 42 holdout, 5-kat GroupKFold, conformal kalibrasyon) pip
 ile birebir yeniden kurar ve bilinen değerlerle **assert** eder; hizasızlık durumunda
 üretim durur. Pipeline'da yeni bir koşu yapıldığında bu betiği yeniden çalıştırmak yeterlidir.
 
+Birincil aday listesinin katman sırası denetimi (`candidates_katman.csv`, `katman_denetimi.json`) pipeline
+v0.4.2 çıktılarından gelir. Bu adımı `prepare_app_data.py` de koşar; yalnız bu iki dosyayı yenilemek için:
+
+```bash
+python tools/katman_denetimi_ekle.py ../perovskite-pce-ml
+```
+
 ## Bilimsel çerçeve ve sınırlar
 
 - Uygulama çıktıları **deneysel doğrulama yerine geçmez**; model tabanlı
@@ -95,7 +103,8 @@ ile birebir yeniden kurar ve bilinen değerlerle **assert** eder; hizasızlık d
 
 Veri: **Perovskite Database** (Jacobsson vd., 2022, *Nature Energy*,
 DOI: 10.1038/s41560-021-00941-3) — CC BY 4.0. Uygulamadaki tüm türetilmiş sayılar,
-tezde raporlanan 43.398 kayıtlık anlık görüntüden üretilmiştir.
+tezde raporlanan 43.398 kayıtlık anlık görüntüden üretilmiştir
+(Zenodo DOI: [10.5281/zenodo.21643572](https://doi.org/10.5281/zenodo.21643572)).
 
 > **Not:** Kayıt-düzeyi ham alanların (Sayfa 1 ve 7) herkese açık sunumu, kaynak
 > veri tabanının CC BY lisansı kapsamında atıf gerektirir. Bu atıf tüm sayfa

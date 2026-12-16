@@ -4,7 +4,7 @@
 Sozlesme, pipeline'daki candidates/candidate_space.py ile birebir aynidir:
 tum ozellikler 0'dan baslar; kompozisyon oranlari, sayisal degerler ve
 secilen kategorilerin one-hot kolonlari doldurulur. Doldurma bayraklari
-kullanici 'bilinmiyor' derse 1 olur ve deger egitim medyaniyla doldurulur
+kullanici 'bilinmiyor' derse 1 olur ve deger veri kumesi medyaniyla doldurulur
 (feature_builder'in davranisiyla ayni).
 """
 import numpy as np

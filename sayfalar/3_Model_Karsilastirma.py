@@ -34,11 +34,13 @@ with left, ui.card():
              bold=(r.model == "CatBoost"))
         for r in cv.itertuples()
     ], vmax=0.5)
-    top = cv.iloc[0]; second = cv.iloc[1]
+    top = cv.iloc[0]; second = cv.iloc[1]; mae1 = cv.loc[cv["MAE_mean"].idxmin()]
     ui.text(f"İlk dört boosting modeli standart sapma mertebesinde iç içedir; CatBoost'un üstünlüğü "
             f"<strong>marjinaldir</strong>: eşleştirilmiş kat karşılaştırmasında CatBoost arşiv ortamında beş katın beşinde HistGBM'in "
             f"önündedir (ortalama fark ΔR² ≈ {tr(top.R2_mean - second.R2_mean, 4)}); aynı katlarda scikit-learn 1.9.1'in "
-            "HistGBM'iyle beş katın dördünde öndedir ve fark 0,0013'e iner — fark küçük ve kütüphane sürümüne duyarlıdır (tez Bölüm 4.2). Salt-scikit-learn "
+            "HistGBM'iyle beş katın dördünde öndedir ve fark 0,0013'e iner — fark küçük ve kütüphane sürümüne duyarlıdır (tez Bölüm 4.2). "
+            f"Sıra ölçüte de bağlıdır: en yüksek ortalama R²'yi {top.model}, en düşük ortalama MAE'yi {mae1.model} verir "
+            f"({tr(mae1.MAE_mean, 2)}; {top.model} {tr(top.MAE_mean, 2)}). Salt-scikit-learn "
             "HistGBM'in dış kütüphanelerle at başı gitmesi, kurulum-hafif tekrar üretim için önemlidir. "
             "Sıfır-bilgi tabanı (eğitim ortalaması) aynı protokolde R² ≈ 0,00 / MAE 4,32 verir.", mute=True)
 
@@ -52,14 +54,16 @@ with right:
                  right_cols=(1, 2, 3, 4, 5, 6), hi_row=0)
     with ui.card():
         ui.text(
-            "<p><strong>Ayar duyarlılığı (Bölüm 4.8):</strong> grup-güvenli ızgara aramaları hem HistGBM'de "
-            f"(varsayılan {tr(tune['default_cv_r2'][0], 4)} → ayarlı {tr(tune['tuned_cv_r2'][0], 4)}; kazanım "
-            f"{tr(tune['tuned_cv_r2'][0] - tune['default_cv_r2'][0], 4)}) hem CatBoost'ta (fark 0,000) baştan kullanılan temel yapılandırmayı seçti — başarım "
-            "hiperparametreyle değil <strong>veri yapısıyla</strong> sınırlı.</p>"
+            "<p><strong>Ayar duyarlılığı (Bölüm 4.8):</strong> grup-güvenli ızgara araması HistGBM'de varsayılandan "
+            f"farklı bir yapılandırma seçti, ama ortalama R² değişmedi ({tr(tune['default_cv_r2'][0], 4)} → "
+            f"{tr(tune['tuned_cv_r2'][0], 4)}). CatBoost'ta arama baştan kullanılan temel yapılandırmayı seçti; bu yüzden "
+            "fark tanım gereği sıfırdır. Bu sonuç, denenen ızgaralarda başarımı ayardan çok <strong>veri "
+            "yapısının</strong> sınırladığı yorumunu destekler.</p>"
             f"<p><strong>Fiziksel tanımlayıcı ablasyonu (Bölüm 4.9):</strong> Goldschmidt <em>t</em> / oktahedral "
             f"<em>μ</em> / Bartel <em>τ</em> eklemek başarımı artırmadı (Δ = +{tr(abl['delta_r2'], 4)}; "
             f"{tr(abl['descriptor_yok']['r2'], 4)} → {tr(abl['descriptor_var']['r2'], 4)}, kat gürültüsünün çok "
-            "altında): ağaç modeller aynı bilgiyi ham oranlardan zaten öğreniyor.</p>")
+            "altında). Olası bir açıklama, ağaç modellerin benzer ilişkileri ham oranlardan yakalayabilmesidir; bu "
+            "mekanizma doğrudan sınanmamıştır.</p>")
 
 ui.text("<strong>Yol haritası:</strong> eğitim süresi / tahmin süresi / model boyutu bu koşularda kaydedilmediği "
         "için operasyonel maliyet (Pareto) görünümü henüz verilemiyor; pipeline'a enstrümantasyon eklendiğinde bu "
